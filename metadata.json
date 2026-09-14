@@ -1,0 +1,10 @@
+{
+  "name": "God Molecule: 3D World Builder & Splat Studio",
+  "description": "Real-time 3D environment creation, Gaussian splatting world builder, God Molecule physics lattice simulator, Blender-style animation timeline, and cinematic AI rendering studio.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
