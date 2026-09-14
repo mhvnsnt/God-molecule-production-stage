@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Book, Eye, Smile, Video, MessageSquare, Map, Activity } from "lucide-react";
+import { Book, Eye, Smile, Video, MessageSquare, Map, Activity, Palette } from "lucide-react";
 
 export const ShowBible: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<"canon" | "episode_01" | "characters">("canon");
+  const [activeSection, setActiveSection] = useState<"canon" | "episode_01" | "characters" | "visual_bible">("canon");
 
   return (
     <div className="h-full flex flex-col bg-zinc-950 border-l border-zinc-800 text-xs text-zinc-300 font-mono overflow-hidden">
@@ -29,6 +29,12 @@ export const ShowBible: React.FC = () => {
           className={`flex-1 p-2 text-center transition-colors ${activeSection === "episode_01" ? "bg-amber-900/30 text-amber-400 border-b-2 border-amber-400 font-bold" : "hover:bg-zinc-800"}`}
         >
           Ep 1 Staging
+        </button>
+        <button 
+          onClick={() => setActiveSection("visual_bible")}
+          className={`flex-1 p-2 text-center transition-colors ${activeSection === "visual_bible" ? "bg-amber-900/30 text-amber-400 border-b-2 border-amber-400 font-bold" : "hover:bg-zinc-800"}`}
+        >
+          Visual Bible
         </button>
       </div>
 
@@ -118,6 +124,36 @@ export const ShowBible: React.FC = () => {
                 <span className="text-[9px] bg-zinc-800 px-1 py-0.5 rounded shrink-0">BEAT 03</span>
                 <span className="text-emerald-400 font-bold">KEVIN appears from behind the symbol / out of the door.</span>
               </div>
+            </div>
+          </div>
+        )}
+
+        {activeSection === "visual_bible" && (
+          <div className="space-y-4 animate-in fade-in">
+            <h2 className="text-rose-400 font-bold text-sm flex items-center gap-2"><Palette className="w-4 h-4" /> Visual Identity Engine</h2>
+            
+            <div className="bg-zinc-900/50 border border-zinc-800 p-3 rounded space-y-2">
+              <h3 className="text-rose-300 font-bold text-[10px] uppercase">Color & Light</h3>
+              <ul className="list-disc pl-4 space-y-1 text-zinc-400">
+                <li><strong className="text-zinc-300">Character Colors:</strong> MARS is Cobalt/Electric Blue & Indigo. The world responds to him.</li>
+                <li><strong className="text-zinc-300">Lighting Language:</strong> Key, Fill, Rim, Practical, Volumetric, Supernatural/Molecular.</li>
+              </ul>
+            </div>
+
+            <div className="bg-zinc-900/50 border border-zinc-800 p-3 rounded space-y-2">
+              <h3 className="text-rose-300 font-bold text-[10px] uppercase">Materials & Shaders</h3>
+              <ul className="list-disc pl-4 space-y-1 text-zinc-400">
+                <li><strong className="text-zinc-300">Organic:</strong> Skin, teeth, gums, tongue, hair.</li>
+                <li><strong className="text-zinc-300">World:</strong> Gaussian radiance, molecular lattice, cosmic/quantum effects, transformation shaders.</li>
+              </ul>
+            </div>
+
+            <div className="bg-zinc-900/50 border border-zinc-800 p-3 rounded space-y-2">
+              <h3 className="text-rose-300 font-bold text-[10px] uppercase">Camera & Grade</h3>
+              <ul className="list-disc pl-4 space-y-1 text-zinc-400">
+                <li><strong className="text-zinc-300">Camera Language:</strong> Fourth-wall, intimate, observational, surreal, macro, cosmic.</li>
+                <li><strong className="text-zinc-300">Grades:</strong> Base Show, Ep01 Void, Cosmic, Dream, Night, Comedy.</li>
+              </ul>
             </div>
           </div>
         )}

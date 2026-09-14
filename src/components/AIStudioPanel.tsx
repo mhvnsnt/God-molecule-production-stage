@@ -472,16 +472,16 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
   };
 
   const tabs = [
-    { id: "thinking", label: "High Thinking", icon: Brain, desc: "gemini-3.1-pro-preview" },
-    { id: "fast", label: "Fast Tweaks", icon: Zap, desc: "gemini-3.1-flash-lite" },
+    { id: "thinking", label: "High Thinking", icon: Brain, desc: "Architectural Engine" },
+    { id: "fast", label: "Fast Tweaks", icon: Zap, desc: "Low-Latency Directives" },
     { id: "chat", label: "Director Chat", icon: MessageSquare, desc: "Multi-turn copilot" },
     { id: "image_gen", label: "Skybox & Textures", icon: ImageIcon, desc: "Aspect ratio & 4K" },
     { id: "veo_video", label: "Veo 3 Video", icon: Film, desc: "Cinematic rendering" },
-    { id: "lyria_music", label: "Lyria Music", icon: Music, desc: "30s audio scoring" },
-    { id: "tts_voice", label: "Cinematic Voice", icon: Volume2, desc: "gemini-3.1-flash-tts" },
-    { id: "voice_transcribe", label: "Voice Director", icon: Mic, desc: "gemini-3.5-transcribe" },
-    { id: "media_recon", label: "3D Media Recon", icon: Scan, desc: "gemini-3.1-pro" },
-    { id: "grounding", label: "Grounding", icon: Compass, desc: "Search & Maps" },
+    { id: "lyria_music", label: "Lyria Music", icon: Music, desc: "Cue & Score Editor" },
+    { id: "tts_voice", label: "Voice Bible & TTS", icon: Volume2, desc: "Character Performance" },
+    { id: "voice_transcribe", label: "Voice Director", icon: Mic, desc: "Mic & Transcription" },
+    { id: "media_recon", label: "3D Media Recon", icon: Scan, desc: "Asset Lineage" },
+    { id: "grounding", label: "Grounding", icon: Compass, desc: "Real-World vs Canon" },
   ] as const;
 
   return (
@@ -919,15 +919,49 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-violet-400 font-semibold">
                 <Music className="w-4 h-4" />
-                <span>Lyria 3 Cinematic Music Generator</span>
+                <span>Lyria Music Cue Editor</span>
               </div>
-              <span className="text-[10px] text-zinc-400 font-mono">lyria-3-clip-preview</span>
+              <select className="bg-violet-950 border border-violet-800 text-violet-300 rounded px-1.5 py-0.5 text-[10px] font-mono">
+                <option value="lyria-3.5">lyria-3.5 (Long-form Score)</option>
+                <option value="lyria-3-clip-preview">lyria-3-clip-preview (30s Cues)</option>
+              </select>
             </div>
+
+            <div className="grid grid-cols-2 gap-2 pb-2 border-b border-zinc-800/80">
+              <div>
+                <label className="text-[10px] text-zinc-500 uppercase font-semibold">Start Frame</label>
+                <input type="number" defaultValue={0} className="w-full mt-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200" />
+              </div>
+              <div>
+                <label className="text-[10px] text-zinc-500 uppercase font-semibold">End Frame</label>
+                <input type="number" defaultValue={240} className="w-full mt-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200" />
+              </div>
+              <div>
+                <label className="text-[10px] text-zinc-500 uppercase font-semibold">BPM / Tempo</label>
+                <input type="number" defaultValue={110} className="w-full mt-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200" />
+              </div>
+              <div>
+                <label className="text-[10px] text-zinc-500 uppercase font-semibold">Mood / Motif</label>
+                <select className="w-full mt-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200">
+                  <option value="tension">Tension</option>
+                  <option value="comedy">Comedy</option>
+                  <option value="cosmic">Cosmic / Ethereal</option>
+                  <option value="kevin_motif">Kevin's Theme</option>
+                  <option value="mars_motif">Mars Theme</option>
+                </select>
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer pt-1">
+              <input type="checkbox" defaultChecked className="accent-violet-500" />
+              <span>Auto-duck music during character dialogue (Scene-aware mixing)</span>
+            </label>
 
             <textarea
               rows={2}
               value={musicPrompt}
               onChange={(e) => setMusicPrompt(e.target.value)}
+              placeholder="e.g. Deep cinematic synthwave ambient score for quantum molecular simulation..."
               className="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-zinc-200 focus:outline-none focus:border-violet-500 font-mono"
             />
 
@@ -944,14 +978,17 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
               ) : (
                 <>
                   <Music className="w-4 h-4" />
-                  <span>Generate 30s Scene Soundtrack</span>
+                  <span>Generate Musical Score Cue</span>
                 </>
               )}
             </button>
 
             {audioBase64 && (
               <div className="p-3 bg-zinc-950 rounded-lg border border-violet-900/50 space-y-2">
-                <div className="text-xs font-semibold text-violet-300">Generated Soundtrack Ready:</div>
+                <div className="flex items-center justify-between">
+                  <div className="text-[10px] font-semibold text-violet-300 uppercase tracking-wider">Generated Stem Ready:</div>
+                  <div className="text-[9px] text-zinc-500 font-mono">ID: cue_04_v2</div>
+                </div>
                 <audio
                   ref={audioRef}
                   src={audioBase64}
@@ -971,32 +1008,47 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
                 <Volume2 className="w-4 h-4" />
-                <span>Cinematic Narrator & TTS</span>
+                <span>Voice Bible & TTS Provenance</span>
               </div>
-              <span className="text-[10px] text-zinc-400 font-mono">gemini-3.1-flash-tts</span>
+              <span className="bg-emerald-950 border border-emerald-800 text-emerald-300 rounded px-1.5 py-0.5 text-[10px] font-mono">gemini-3.1-flash-tts</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="text-[10px] text-zinc-500 uppercase font-semibold">Character Voice</label>
+                <select
+                  value={selectedVoice}
+                  onChange={(e) => setSelectedVoice(e.target.value as any)}
+                  className="w-full mt-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200"
+                >
+                  <option value="Kore">MARS (Kore Base)</option>
+                  <option value="Puck">KEVIN (Puck Base)</option>
+                  <option value="Fenrir">God Molecule (Fenrir)</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] text-zinc-500 uppercase font-semibold">Delivery State</label>
+                <select className="w-full mt-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200">
+                  <option value="normal">Normal / Casual</option>
+                  <option value="deadpan">Deadpan / Flat</option>
+                  <option value="psychedelic">Stoned / Psychedelic</option>
+                  <option value="frightened">Frightened</option>
+                  <option value="philosophical">Philosophical</option>
+                </select>
+              </div>
+            </div>
+            
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[9px] text-zinc-500">Output pipes to: Phoneme Extractor → GNM Facial Expressions</span>
             </div>
 
             <textarea
               rows={2}
               value={ttsText}
               onChange={(e) => setTtsText(e.target.value)}
+              placeholder="e.g. Oh, hey."
               className="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 font-mono"
             />
-
-            <div className="flex items-center gap-2">
-              <label className="text-[11px] text-zinc-400">Voice Actor:</label>
-              <select
-                value={selectedVoice}
-                onChange={(e) => setSelectedVoice(e.target.value as any)}
-                className="flex-1 bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200"
-              >
-                <option value="Kore">Kore (Warm Cinematic British)</option>
-                <option value="Fenrir">Fenrir (Deep Resonant Epic)</option>
-                <option value="Zephyr">Zephyr (Futuristic Crisp)</option>
-                <option value="Puck">Puck (Dynamic Sci-Fi)</option>
-                <option value="Charon">Charon (Dark Gravitational)</option>
-              </select>
-            </div>
 
             <button
               onClick={handleGenerateTTS}
@@ -1006,15 +1058,31 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
               {isTtsLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Synthesizing Voiceover...</span>
+                  <span>Synthesizing Character Performance...</span>
                 </>
               ) : (
                 <>
                   <Volume2 className="w-4 h-4" />
-                  <span>Narrate Scene Voiceover</span>
+                  <span>Generate Audio & Performance Receipt</span>
                 </>
               )}
             </button>
+            
+            {ttsAudioUrl && (
+              <div className="p-3 bg-zinc-950 rounded-lg border border-emerald-900/50 space-y-2">
+                <div className="flex items-center justify-between border-b border-emerald-900/30 pb-2">
+                  <div className="text-[10px] font-semibold text-emerald-300 uppercase tracking-wider">Performance Asset</div>
+                  <div className="text-[9px] text-zinc-500 font-mono">Approve for Timeline</div>
+                </div>
+                <div className="text-[10px] text-zinc-400 font-mono flex flex-col gap-0.5 pt-1">
+                  <span><span className="text-zinc-500">CHAR:</span> {selectedVoice === "Kore" ? "MARS" : selectedVoice === "Puck" ? "KEVIN" : "God Molecule"}</span>
+                  <span><span className="text-zinc-500">HASH:</span> 8f31b9c2a7...</span>
+                </div>
+                <div className="pt-1">
+                  <audio src={ttsAudioUrl} controls className="w-full h-8" />
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -1024,14 +1092,39 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-cyan-400 font-semibold">
                 <Mic className="w-4 h-4" />
-                <span>Microphone Voice Director</span>
+                <span>Voice Director Engine</span>
               </div>
-              <span className="text-[10px] text-zinc-400 font-mono">gemini-3.5-transcribe</span>
+              <select className="bg-cyan-950 border border-cyan-800 text-cyan-300 rounded px-1.5 py-0.5 text-[10px] font-mono">
+                <option value="live">gemini-3.5-transcribe-live</option>
+                <option value="standard">gemini-3.5-transcribe</option>
+              </select>
+            </div>
+            
+            <div className="bg-zinc-900 border border-zinc-800 p-2 rounded flex flex-col gap-2">
+              <div className="text-[10px] text-zinc-500 uppercase font-semibold">Routing Mode</div>
+              <div className="flex gap-2">
+                <label className="flex-1 flex items-center gap-2 cursor-pointer bg-zinc-950 p-1.5 rounded border border-zinc-800 hover:border-cyan-500/50">
+                  <input type="radio" name="micMode" defaultChecked className="accent-cyan-500" />
+                  <div className="flex flex-col">
+                    <span className="text-[11px] font-semibold text-zinc-200">Creative Intent</span>
+                    <span className="text-[9px] text-zinc-500">AI Director interprets & proposes</span>
+                  </div>
+                </label>
+                <label className="flex-1 flex items-center gap-2 cursor-pointer bg-zinc-950 p-1.5 rounded border border-zinc-800 hover:border-amber-500/50">
+                  <input type="radio" name="micMode" className="accent-amber-500" />
+                  <div className="flex flex-col">
+                    <span className="text-[11px] font-semibold text-zinc-200">Direct Command</span>
+                    <span className="text-[9px] text-zinc-500">Validated execution (no AI invention)</span>
+                  </div>
+                </label>
+              </div>
             </div>
 
-            <p className="text-[11px] text-zinc-400 leading-relaxed">
-              Dictate 3D camera directions or molecular modifications into your microphone to transcribe and apply directly to the 3D scene.
-            </p>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-emerald-400/80 font-mono flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" /> Custom God Molecule Vocab Loaded
+              </span>
+            </div>
 
             <div className="p-4 bg-zinc-950/80 rounded-lg border border-zinc-800 flex flex-col items-center gap-3">
               <button
@@ -1058,8 +1151,11 @@ export const AIStudioPanel: React.FC<AIStudioPanelProps> = ({
 
             {transcribedText && (
               <div className="p-3 bg-zinc-950 rounded-lg border border-cyan-900/50 space-y-1">
-                <div className="text-[11px] font-semibold text-cyan-400">Transcribed Director Command:</div>
+                <div className="text-[11px] font-semibold text-cyan-400">Transcribed Intent:</div>
                 <div className="text-xs text-zinc-200 italic font-mono">"{transcribedText}"</div>
+                <button className="w-full mt-2 py-1 bg-cyan-900/30 text-cyan-400 border border-cyan-800 rounded text-[10px] uppercase font-bold">
+                  Send to AI Director for Scene Proposal
+                </button>
               </div>
             )}
           </div>

@@ -162,12 +162,24 @@ export const BlenderTimeline: React.FC<BlenderTimelineProps> = ({
         <div className="w-40 border-r border-zinc-800 bg-zinc-950/40 divide-y divide-zinc-800/60 text-[11px]">
           <div className="h-6 px-2 flex items-center text-zinc-500 font-mono text-[10px]">Track Names</div>
           <div className="h-6 px-2 flex items-center gap-1 text-zinc-300">
+            <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span>MARS (Gaze/Face)</span>
+          </div>
+          <div className="h-6 px-2 flex items-center gap-1 text-zinc-300">
             <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
             <span>CineCam Frustum</span>
           </div>
           <div className="h-6 px-2 flex items-center gap-1 text-zinc-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>World (Splats)</span>
+          </div>
+          <div className="h-6 px-2 flex items-center gap-1 text-zinc-300">
             <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span>God-Field Resonance</span>
+            <span>Dialogue (Voice)</span>
+          </div>
+          <div className="h-6 px-2 flex items-center gap-1 text-zinc-300">
+            <span className="w-2 h-2 rounded-full bg-violet-400"></span>
+            <span>Score (Lyria)</span>
           </div>
         </div>
 
@@ -175,10 +187,10 @@ export const BlenderTimeline: React.FC<BlenderTimelineProps> = ({
         <div
           ref={rulerRef}
           onClick={handleRulerClick}
-          className="flex-1 relative cursor-pointer bg-zinc-950/20 overflow-x-hidden"
+          className="flex-1 relative cursor-pointer bg-zinc-950/20 overflow-x-hidden overflow-y-auto"
         >
           {/* Timeline Frame Ticks Header */}
-          <div className="h-6 border-b border-zinc-800/80 bg-zinc-900/40 relative">
+          <div className="h-6 border-b border-zinc-800/80 bg-zinc-900/40 relative sticky top-0 z-20">
             {Array.from({ length: 13 }).map((_, i) => {
               const frameMark = Math.round((i / 12) * totalFrames);
               const leftPercent = (frameMark / totalFrames) * 100;
@@ -195,38 +207,69 @@ export const BlenderTimeline: React.FC<BlenderTimelineProps> = ({
             })}
           </div>
 
-          {/* Keyframe Markers on CineCam Track */}
+          {/* Keyframe Markers on MARS Track */}
           <div className="h-6 border-b border-zinc-800/40 relative flex items-center">
             {keyframes.map((kf) => {
               const leftPercent = (kf.frame / totalFrames) * 100;
               const isCurrent = kf.frame === currentFrame;
               return (
                 <div
-                  key={kf.id}
+                  key={`mars_${kf.id}`}
                   className={`absolute w-2.5 h-2.5 -ml-1.25 rotate-45 border transition-transform ${
                     isCurrent
-                      ? "bg-amber-400 border-white scale-125 z-10"
-                      : "bg-amber-500/80 border-amber-300 hover:scale-110"
+                      ? "bg-rose-400 border-white scale-125 z-10"
+                      : "bg-rose-500/80 border-rose-300 hover:scale-110"
                   }`}
                   style={{ left: `${leftPercent}%` }}
-                  title={`Keyframe at frame ${kf.frame}`}
+                  title={`MARS Animation Keyframe at frame ${kf.frame}`}
                 />
               );
             })}
           </div>
 
-          {/* Keyframe Markers on God-Field Track */}
-          <div className="h-6 relative flex items-center">
+          {/* Keyframe Markers on CineCam Track */}
+          <div className="h-6 border-b border-zinc-800/40 relative flex items-center">
             {keyframes.map((kf) => {
               const leftPercent = (kf.frame / totalFrames) * 100;
               return (
                 <div
-                  key={`gf_${kf.id}`}
+                  key={`cam_${kf.id}`}
                   className="absolute w-2 h-2 -ml-1 rotate-45 bg-cyan-400 border border-cyan-200"
                   style={{ left: `${leftPercent}%` }}
                 />
               );
             })}
+          </div>
+
+          {/* Keyframe Markers on World Track */}
+          <div className="h-6 border-b border-zinc-800/40 relative flex items-center">
+            {keyframes.filter((_, i) => i % 3 === 0).map((kf) => {
+              const leftPercent = (kf.frame / totalFrames) * 100;
+              return (
+                <div
+                  key={`world_${kf.id}`}
+                  className="absolute w-2 h-2 -ml-1 rotate-45 bg-emerald-400 border border-emerald-200"
+                  style={{ left: `${leftPercent}%` }}
+                />
+              );
+            })}
+          </div>
+
+          {/* Dialogue Asset Blocks */}
+          <div className="h-6 border-b border-zinc-800/40 relative flex items-center px-1">
+            <div className="absolute h-3.5 bg-amber-500/30 border border-amber-500/50 rounded flex items-center overflow-hidden" style={{ left: '20%', width: '15%' }}>
+              <span className="text-[8px] text-amber-200 px-1 whitespace-nowrap">"Oh, hey."</span>
+            </div>
+            <div className="absolute h-3.5 bg-amber-500/30 border border-amber-500/50 rounded flex items-center overflow-hidden" style={{ left: '70%', width: '8%' }}>
+              <span className="text-[8px] text-amber-200 px-1 whitespace-nowrap">"Wait."</span>
+            </div>
+          </div>
+
+          {/* Lyria Asset Blocks */}
+          <div className="h-6 relative flex items-center px-1">
+            <div className="absolute h-3.5 bg-violet-500/30 border border-violet-500/50 rounded flex items-center overflow-hidden" style={{ left: '5%', width: '90%' }}>
+              <span className="text-[8px] text-violet-200 px-1 whitespace-nowrap">Lyria Cue 01 (Cosmic Tension)</span>
+            </div>
           </div>
 
           {/* Current Frame Scrubber Needle */}
