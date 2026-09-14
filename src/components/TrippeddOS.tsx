@@ -266,14 +266,14 @@ export const TrippeddOS: React.FC<{ onApplyPlan?: (plan: any) => void }> = ({ on
 
               <div className="relative pl-6">
                 <div className="absolute left-[-5px] top-1.5 w-2 h-2 rounded-full bg-emerald-400"></div>
-                <div className="text-[10px] text-emerald-300 font-bold uppercase">Blender Worker Execution</div>
-                <div className="text-[10px] text-zinc-500 font-mono">Render engine: Cycles</div>
+                <div className="text-[10px] text-amber-300 font-bold uppercase">Worker Execution (awaiting receipt)</div>
+                <div className="text-[10px] text-zinc-500 font-mono">No physical execution claimed</div>
               </div>
 
               <div className="relative pl-6">
                 <div className="absolute left-[-5px] top-1.5 w-2 h-2 rounded-full bg-amber-400"></div>
-                <div className="text-[10px] text-amber-300 font-bold uppercase">Final Artifact</div>
-                <div className="text-[10px] text-zinc-500 font-mono">SHA256: d8e6f4a2b1c3...</div>
+                <div className="text-[10px] text-amber-300 font-bold uppercase">Final Artifact (awaiting verified bytes)</div>
+                <div className="text-[10px] text-zinc-500 font-mono">SHA-256: not claimed</div>
               </div>
             </div>
           </div>
@@ -291,8 +291,8 @@ export const TrippeddOS: React.FC<{ onApplyPlan?: (plan: any) => void }> = ({ on
               <div className="flex items-start gap-2 text-rose-300">
                 <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                 <div className="space-y-1">
-                  <div className="text-[11px] font-bold">Audio Mixer Worker Timeout</div>
-                  <div className="text-[10px] text-zinc-400">Shot 014 Lyria Ducking pass failed due to sync mismatch.</div>
+                  <div className="text-[11px] font-bold">Recovery example / no live failure claimed</div>
+                  <div className="text-[10px] text-zinc-400">Connect a real worker receipt before presenting a production failure.</div>
                   <div className="text-[9px] text-zinc-500 font-mono mt-1">Last valid state: scene_014.v12</div>
                 </div>
               </div>
