@@ -61,18 +61,14 @@ export const TrippeddOS: React.FC<{ onApplyPlan?: (plan: any) => void }> = ({ on
 
   const handleDispatch = () => {
     setIsDispatching(true);
-    // Simulate M. Engine dispatch to physical workers (Blender + gsplat)
+    // This UI must never fabricate physical execution, worker completion, or SHA-256 receipts.
+    // Until a real execution endpoint returns a receipt, this operation remains PLAN_ONLY.
     setTimeout(() => {
       setReceipt({
-        operationId: "op_8f31b9c2",
-        status: "COMPLETE",
-        workers: ["Blender Worker (Char)", "Gaussian Worker (World)", "Audio Mixer Worker"],
-        artifacts: [
-          { name: "scene.blend", sha256: "a2b9f3c1d5e6..." },
-          { name: "world.splat", sha256: "b4c8d1e2f3a4..." },
-          { name: "mars_head_anim.fbx", sha256: "c6d4e2f1a3b5..." },
-          { name: "render_sequence.mp4", sha256: "d8e6f4a2b1c3..." }
-        ],
+        operationId: "PLAN_ONLY",
+        status: "PHYSICAL_EXECUTION_NOT_CLAIMED",
+        workers: [],
+        artifacts: [],
         timestamp: new Date().toISOString()
       });
       if (onApplyPlan && scenePlan) {
@@ -81,7 +77,7 @@ export const TrippeddOS: React.FC<{ onApplyPlan?: (plan: any) => void }> = ({ on
         } catch (e) {}
       }
       setIsDispatching(false);
-    }, 1800);
+    }, 250);
   };
 
   return (
@@ -180,7 +176,7 @@ export const TrippeddOS: React.FC<{ onApplyPlan?: (plan: any) => void }> = ({ on
               <div className="space-y-2 border-t border-zinc-800/50 pt-4 animate-in fade-in slide-in-from-top-2 duration-500">
                 <div className="flex items-center justify-between text-zinc-400">
                   <span className="flex items-center gap-1.5 font-semibold text-emerald-400 uppercase tracking-widest text-[10px]">
-                    <Cpu className="w-3.5 h-3.5" /> QA / Cryptographic Receipt
+                    <Cpu className="w-3.5 h-3.5" /> Execution Receipt (Authority Gate)
                   </span>
                 </div>
                 <div className="bg-emerald-950/20 border border-emerald-900/30 rounded p-3 space-y-3">
@@ -190,6 +186,11 @@ export const TrippeddOS: React.FC<{ onApplyPlan?: (plan: any) => void }> = ({ on
                       <CheckCircle2 className="w-3.5 h-3.5" /> {receipt.status}
                     </span>
                   </div>
+                  {receipt.status === "PHYSICAL_EXECUTION_NOT_CLAIMED" && (
+                    <div className="bg-amber-950/30 border border-amber-900/50 rounded p-2 text-amber-300 text-[10px]">
+                      Plan accepted locally. No Blender, Gaussian, audio worker, artifact bytes, or SHA-256 receipt has been claimed.
+                    </div>
+                  )}
                   <div className="space-y-1">
                     <div className="text-zinc-500 text-[10px] uppercase">Workers</div>
                     {receipt.workers.map((w: string, i: number) => (
