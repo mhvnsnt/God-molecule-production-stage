@@ -3,6 +3,7 @@ import path from "path";
 import dotenv from "dotenv";
 import { GoogleGenAI, ThinkingLevel, Modality } from "@google/genai";
 import { createServer as createViteServer } from "vite";
+import { validateWorkerReceipt } from "./src/production/receiptAuthority";
 
 dotenv.config();
 
@@ -27,6 +28,12 @@ const getAi = () => {
     },
   });
 };
+
+// Production receipt authority: accepts evidence, never fabricates it.
+app.post("/api/production/receipt/validate", (req, res) => {
+  const decision = validateWorkerReceipt(req.body);
+  res.status(decision.accepted ? 200 : 422).json(decision);
+});
 
 // API Health
 app.get("/api/health", (req, res) => {
