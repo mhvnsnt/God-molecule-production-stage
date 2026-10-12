@@ -45,6 +45,28 @@ world with consistent internal logic. Check pull status in
   `~/workspace/animation-techniques/steal-like-artist/adult-swim/study-notes/off-the-air-method.md`
 - **Full Adult Swim catalog:** `~/workspace/animation-techniques/steal-like-artist/adult-swim/AS-CATALOG.md`
 
+### Osamu Sato / Eastern Mind — THE philosophical architecture
+
+**One of the owner's three primary God Molecule inspirations.** Sato's head-world
+concept is the worldview layer: a complete system for turning interior states
+into navigable space.
+
+**Read first:** `~/workspace/animation-techniques/steal-like-artist/osamu-sato/analysis/eastern-mind-deep-analysis.md`
+**Then:** `~/workspace/animation-techniques/steal-like-artist/osamu-sato/analysis/god-molecule-application.md`
+**Artist profile:** `~/workspace/animation-techniques/steal-like-artist/osamu-sato/analysis/osamu-sato-profile.md`
+
+**What to steal:**
+- **Head-as-world**: interior states (desire, dreaming, time, life) as physical places
+- **Death-as-progress**: dying transforms, doesn't end — reincarnation as narrative engine
+- **Concept taxonomy**: abstract ideas → distinct visual zones (five lands, five forces)
+- **Sincere absurdism**: never break character (the Xavier overlap)
+- **The purifier twist**: the scary thing was healing you all along
+- **Nine variants**: one soul, nine extreme versions
+- **Small-team maximalism**: 4 people, total creative control
+
+**Game file:** `~/workspace/animation-techniques/steal-like-artist/osamu-sato/game/eastern-mind-tongnou.zip`
+**How to run it:** `~/workspace/animation-techniques/steal-like-artist/osamu-sato/emulation/emulation-guide.md`
+
 ## Character documentation
 
 God Molecule has multiple characters that need standardized sheets:
