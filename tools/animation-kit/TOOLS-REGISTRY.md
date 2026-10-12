@@ -240,3 +240,10 @@ Catalog: `CREATIVE-TOOLKIT-CATALOG.md` (Tier B desktop/mobile apps + Tier C). 3D
 ## Provenance rule (owner 2026-10-10)
 Never claim hand-drawn when AI generation was involved. Document per-step
 AI vs manual provenance in each job's METHODS file.
+
+### one-turn image edit toolkit — cutout/outline/svg/select/recolor/eyedropper/fill/restore
+- **Path:** `~/workspace/trippedd-studio/tools/image-edit/` — CLI `edit.py` (owner directive 2026-10-11, with Tyneshia)
+- **Does:** ONE command = one finished job — chainable ops with per-op self-verification + `report.json`. `cutout` (rembg isnet ladder, coverage-picked, never flood-fill), `outline` (clean edge trace), `svg` (vtracer color), `select` (bbox / magic-wand / text+grounding), `recolor` (HSV shift, edges preserved), `eyedropper` (hex + name), `fill`, `restore` (denoise + unsharp).
+- **Invoke:** `edit.py in.png -o out/ --ops cutout,svg --subject "Amos Jr" --bbox 10,600,320,950 --exclude 292,600,320,950`
+- **Verified:** Goodville key art -> clean Amos Jr. cutout (white tank, BEER can, tattoo kept) + valid SVG in ~11s, one call.
+- **Stage:** all shows — the standard for one-shot image edits (ONE-TURN TOOL LAW).
