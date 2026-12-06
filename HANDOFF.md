@@ -15,7 +15,12 @@ Animation and Blender tooling for the God Molecule show — the production-stage
 - **Anti-clobber laws (2026-10-17):** in `AGENTS.md` (owner law, after the DXMMII 54k-file wipe).
 
 ### IN PROGRESS
-- **None recorded.** No open PRs, no releases. Last push 2026-11-20 was the working-method sync; no new tooling work recorded since 2026-10-27.
+- **MARS oral assembly (character lane, 2026-12-06).** Live, and it was NOT recorded here while it
+  ran — see `docs/character/MARS_MOUTH_HANDOFF.md`. Tools, rigs and evidence are in
+  `mhvnsnt/TRIPPEDD-Production-studios-`; the knowledge and the pointers are here. Gate
+  (`mouth_proof.py`) stands at **7 of 8**. What remains is retopology of the mouth region — both
+  cut-based attempts measured worse and are recorded as rejected with their numbers.
+- **None recorded** (previously). No open PRs, no releases. Last push 2026-11-20 was the working-method sync; no new tooling work recorded since 2026-10-27.
 
 ### BLOCKED
 - Nothing recorded as blocked. The repo is quiet — the live rig work (Ashes part-separation repair + TURNFIX) is tracked as PRs #34/#35 in the show repo, not here. If tooling work is needed for those PRs, it belongs here and should be linked from there.
@@ -41,6 +46,7 @@ The animation and Blender tooling the God Molecule show is built with — rigs t
 | Docs | `docs/` |
 | App / source | `src/`, `index.html`, `server.ts`, `package.json` |
 | Tooling | `tools/`, `infra/` |
+| **MARS character handoff** | `docs/character/MARS_MOUTH_HANDOFF.md` (bytes live in `TRIPPEDD-Production-studios-`) |
 | Sister repo (show, public) | `mhvnsnt/God-Molecule-Show-Studio` — the show; rig PRs #34/#35 live there |
 
 ## 6. Open decisions needing the owner
